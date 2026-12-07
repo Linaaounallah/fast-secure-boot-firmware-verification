@@ -70,7 +70,7 @@ The following screenshot shows successful firmware
 verification tests and cryptographic execution times
 measured on a Windows PC.
 
-![Firmware verification results](images/test_results.png)
+![Firmware verification results](image/terminal.png)
 
 ## Author
 
