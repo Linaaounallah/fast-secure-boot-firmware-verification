@@ -63,6 +63,15 @@ It does not implement hardware-protected keys, a hardware root of trust, anti-ro
 - Comparison of verification strategies under MCU constraints
 - Investigation of secure firmware update mechanisms
 
+
+## Experimental Results
+
+The following screenshot shows successful firmware
+verification tests and cryptographic execution times
+measured on a Windows PC.
+
+![Firmware verification results](images/test_results.png)
+
 ## Author
 
 **Lina Aounallah**  
