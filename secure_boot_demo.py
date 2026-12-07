@@ -79,3 +79,32 @@ for taille in [32, 64, 128]:
 
     print(f"{taille} Ko : SHA-256 = {temps_sha:.3f} ms"
           f" | Ed25519 = {temps_signature:.3f} ms")
+
+# Simulation du processus de démarrage
+def demarrer(firmware, signature):
+    print("\n--- DEMARRAGE DU SYSTEME ---")
+
+    if verifier(firmware, signature):
+        print("Signature valide")
+        print("Application autorisee a demarrer")
+        return True
+    else:
+        print("Signature invalide")
+        print("Demarrage bloque")
+        return False
+
+# TEST 3 : Firmware original
+print("\nTEST 3 : Demarrage avec firmware original")
+demarrer(firmware, signature)
+
+# TEST 4 : Firmware modifie
+print("\nTEST 4 : Demarrage avec firmware modifie")
+demarrer(bytes(firmware_modifie), signature)
+
+# TEST 5 : Firmware signé avec une mauvaise clé
+print("\nTEST 5 : Signature non autorisée")
+
+mauvaise_cle = Ed25519PrivateKey.generate()
+fausse_signature = mauvaise_cle.sign(firmware)
+
+demarrer(firmware, fausse_signature)
